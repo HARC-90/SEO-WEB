@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HA-Travels — Memorable Trips, Tailor-made Packages</title>
+  <meta name="description" content="HA-Travels offers tailor-made travel packages — honeymoon, family tours, adventure trips, cultural escapes and more. Book responsive and affordable travel packages with optimized itineraries." />
+  <link rel="canonical" href="https://example.com/index.html" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph & Twitter (basic) -->
+  <meta property="og:title" content="HA-Travels — Tailor-made Travel Packages" />
+  <meta property="og:description" content="Honeymoon, family, adventure & cultural travel packages from HA-Travels. Responsive itineraries and easy booking." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/index.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80&auto=format&fit=crop" />
+
+  <style>
+    /* ---- Basic Reset ---- */
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#ff6b6b;
+      --accent-2:#6bd3ff;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --maxw:1200px;
+      --elev: 0 8px 24px rgba(2,6,23,0.6);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg) 0%, #071022 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px;}
+
+    /* ---- Header ---- */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;font-weight:700;color:#032032;
+      box-shadow: 0 6px 20px rgba(107,23,23,0.18);
+    }
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a:hover{color:#fff;text-decoration:underline}
+
+    /* ---- Hero ---- */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:36px;align-items:center;margin:28px 0}
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:28px;border-radius:var(--radius);box-shadow:var(--elev);
+      border:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+    h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px 0;letter-spacing:-0.02em}
+    p.lead{color:var(--muted);margin:0 0 18px 0}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{
+      padding:12px 16px;border-radius:12px;border:0;font-weight:700;cursor:pointer;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#ffd29e);color:#051421}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* ---- Cards / Features ---- */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+    .feature{background:var(--glass);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .feature h4{margin:6px 0 0 0;font-size:15px}
+    .feature p{margin:4px 0 0 0;color:var(--muted);font-size:13px}
+
+    /* ---- Image panel ---- */
+    .hero-image{border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .hero-image img{display:block;width:100%;height:100%;object-fit:cover;min-height:300px;transform:scale(1);transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+    .hero-image:hover img{transform:scale(1.03)}
+
+    /* ---- CTA strip ---- */
+    .strip{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg, rgba(107,211,255,0.04), rgba(255,107,107,0.03));padding:16px;border-radius:12px;margin:22px 0;border:1px solid rgba(255,255,255,0.02)}
+    .strip small{color:var(--muted)}
+
+    /* ---- Footer ---- */
+    footer{margin-top:36px;padding:28px 0;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+
+    /* ---- Responsive ---- */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .hero-image{min-height:220px}
+    }
+    @media (max-width:560px){
+      .features{grid-template-columns:1fr}
+      nav{display:none}
+      header{gap:12px}
+    }
+
+    /* ---- Subtle animations ---- */
+    .fade-in{animation:fadeInUp .9s cubic-bezier(.2,.9,.3,1) both}
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:none}
+    }
+
+    /* ---- Utility ---- */
+    .muted{color:var(--muted)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="fade-in" role="banner">
+      <a class="brand" href="index.html" aria-label="HA-Travels home">
+        <div class="logo" aria-hidden="true">HA</div>
+        <div>
+          <div style="font-weight:800">HA-Travels</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">Tailor-made travel packages</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Packages</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-card fade-in" style="animation-delay:.1s">
+          <h1 id="hero-title">Discover memorable trips — curated packages by HA-Travels</h1>
+          <p class="lead">Honeymoon escapes, family tours, adventure & cultural itineraries — each package built for comfort, safety and surprises. SEO-optimized itineraries and photos for easy discovery.</p>
+
+          <div class="cta-row" style="margin-bottom:16px">
+            <a class="btn btn-primary" href="products.html">Explore Packages</a>
+            <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+          </div>
+
+          <div class="features" aria-hidden="false">
+            <div class="feature">
+              <strong>Local experts</strong>
+              <p>Insider guides & vetted hotels for authentic experience.</p>
+            </div>
+            <div class="feature">
+              <strong>Flexible plans</strong>
+              <p>Customizable itineraries with transparent pricing.</p>
+            </div>
+            <div class="feature">
+              <strong>Secure booking</strong>
+              <p>Trusted partners, easy cancellations (terms apply).</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-image fade-in" style="animation-delay:.15s" aria-hidden="false">
+          <!-- Image with image SEO attributes: descriptive filename, alt, srcset, lazy -->
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000&q=80&auto=format&fit=crop"
+            srcset="
+              https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=60&auto=format&fit=crop 400w,
+              https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=70&auto=format&fit=crop 800w,
+              https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80&auto=format&fit=crop 1200w
+            "
+            sizes="(max-width:600px) 100vw, 460px"
+            alt="Sunset beach with couple walking — honeymoon travel inspiration"
+            loading="lazy"
+            width="1200" height="800"
+          />
+        </aside>
+      </section>
+
+      <section class="strip" aria-labelledby="why-title">
+        <div>
+          <strong id="why-title">Why choose HA-Travels?</strong>
+          <div class="muted" style="margin-top:6px">Handpicked stays, authentic activities, and thoughtful itineraries focused on local culture.</div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="pill">Honeymoon</span>
+          <span class="pill">Family</span>
+          <span class="pill">Adventure</span>
+        </div>
+      </section>
+
+      <section style="margin-top:10px" aria-labelledby="about-title">
+        <div class="grid-2">
+          <div class="hero-card fade-in" style="padding:18px">
+            <h3 id="about-title">About HA-Travels</h3>
+            <p class="muted">HA-Travels is a boutique travel curator focusing on personalized holiday packages. Our team crafts each itinerary to balance leisure and discovery. Content is written to help search engines surface our packages while keeping real value for travelers.</p>
+            <ul style="margin-top:12px;color:var(--muted)">
+              <li>Detailed itineraries & image descriptions for discoverability</li>
+              <li>Mobile-friendly and fast experiences</li>
+              <li>Transparent pricing and easy contact</li>
+            </ul>
+          </div>
+
+          <div class="hero-card fade-in" style="padding:18px">
+            <h3>Quick contact</h3>
+            <p class="muted">Email us for bookings or custom packages.</p>
+            <address id="contact" style="font-style:normal;margin-top:8px">
+              <div><strong>Email:</strong> <a href="mailto:hello@ha-travels.example" style="color:var(--accent-2);text-decoration:none">hello@ha-travels.example</a></div>
+              <div style="margin-top:6px"><strong>Phone:</strong> +92 314 1209090</div>
+              <div style="margin-top:6px;color:var(--muted)">We reply within 24–48 hours.</div>
+            </address>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> HA-Travels. All rights reserved.</div>
+      <div class="muted">Built for speed, accessibility & SEO.</div>
+    </footer>
+  </div>
+
+  <!-- Basic structured data (Organization) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "HA-Travels",
+    "url": "https://example.com",
+    "logo": "https://example.com/logo.png",
+    "sameAs": [],
+    "description": "HA-Travels offers honeymoon, family, adventure and cultural travel packages with local guides and personalized itineraries."
+  }
+  </script>
+
+  <script>
+    // small JS: year and smooth nav
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
